@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --font-arad: "Arad FD", "sans-serif";
+  --color-primary: #132440;
+  --color-secondary: #3b9797;
+}
+* {
+  @apply font-arad;
+}
+
+html {
+  @apply bg-black/5;
+}

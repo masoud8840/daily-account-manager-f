@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-Thin.woff2");
+  font-weight: 100;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-ExtraLight.woff2");
+  font-weight: 200;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-Light.woff2");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-Regular.woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-Medium.woff2");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-SemiBold.woff2");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-Bold.woff2");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Arad FD";
+  src: url("../fonts/AradFD-ExtraBold.woff2");
+  font-weight: 800;
+}
