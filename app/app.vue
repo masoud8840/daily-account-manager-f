@@ -1,5 +1,7 @@
 <template>
   <div>
-    <h1>سلام عزیزم</h1>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
   </div>
 </template>

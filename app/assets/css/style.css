@@ -3,8 +3,12 @@
 
 @theme {
   --font-arad: "Arad FD", "sans-serif";
-  --color-primary: #132440;
-  --color-secondary: #3b9797;
+  --color-primary: #313647;
+  --color-accent: #e83c91;
+  --color-accent-dark: #bf2974;
+  --color-secondary: #473472;
+  --color-red: #cd2c58;
+  --color-green: #016b61;
 }
 * {
   @apply font-arad;
@@ -13,3 +17,4 @@
 html {
   @apply bg-black/5;
 }
+
