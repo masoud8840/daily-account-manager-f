@@ -8,6 +8,11 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  runtimeConfig: {
+    public: {
+      BASE_URL: "http://192.168.2.3:3001/api/v1",
+    },
+  },
   app: {
     head: {
       htmlAttrs: {
