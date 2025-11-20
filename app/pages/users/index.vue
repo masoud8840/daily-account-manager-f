@@ -1,7 +1,7 @@
 <template>
   <main class="users-view pt-16 container mx-auto">
     <form
-      class="grid grid-cols-3 gap-8 bg-white shadow-md shadow-primary/5 rounded-2xl border border-primary/10 p-8 mb-12"
+      class="grid grid-cols-3 gap-8 bg-white shadow-md shadow-primary/5 rounded-2xl border border-primary/10 p-8 mb-10"
       @submit.prevent="handleCreateUser"
     >
       <section class="input-group flex flex-col">

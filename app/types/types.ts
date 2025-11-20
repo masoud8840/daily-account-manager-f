@@ -17,3 +17,11 @@ export interface IRequest<T> {
   };
   data: T;
 }
+
+export interface IWithdrawal {
+  _id?: string;
+  to: string | null;
+  amount: number | null;
+  from: IUser | null;
+  createdAt: string | null;
+}

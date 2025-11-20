@@ -2,7 +2,7 @@
   <main class="details-view pt-16 container mx-auto">
     <h2 class="text-3xl font-bold text-primary/50 mb-3">برداشت جدید</h2>
     <form
-      class="grid grid-cols-3 gap-8 bg-white shadow-md shadow-primary/5 rounded-2xl border border-primary/10 p-8 mb-12"
+      class="grid grid-cols-3 gap-8 bg-white shadow-md shadow-primary/5 rounded-2xl border border-primary/10 p-8 mb-10"
     >
       <section class="input-group flex flex-col">
         <label for="withdrawalAmount" class="text-lg font-medium mb-2"

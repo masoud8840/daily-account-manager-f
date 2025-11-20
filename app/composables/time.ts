@@ -1,5 +1,5 @@
-export const formatDate = (timeStamp: Date) =>
-  timeStamp.toLocaleDateString("fa-IR", {
+export const formatDate = (timeStamp: string) =>
+  new Date(timeStamp).toLocaleDateString("fa-IR", {
     weekday: "long",
     day: "2-digit",
     month: "long",
