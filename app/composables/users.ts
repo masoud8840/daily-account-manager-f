@@ -26,6 +26,21 @@ export const createUser = async (newUser: IUser) => {
     console.log(error.data.name, error.data.statusText);
   }
 };
+
+export const deleteUser = async (id: string) => {
+  const { $baseUrl } = useNuxtApp();
+  try {
+    const response = await $fetch<IRequest<IUser>>(`${$baseUrl}/users`, {
+      method: "DELETE",
+      body: { id },
+    });
+    users.value = users.value?.filter((u) => u._id !== response.data._id);
+  } catch (error) {
+    // @ts-ignore
+    console.log(error.data.name, error.data.statusText);
+  }
+};
+
 export const addUserBalance = async (id: string) => {
   const { $baseUrl } = useNuxtApp();
   try {

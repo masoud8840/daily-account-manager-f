@@ -54,11 +54,12 @@
         <ul class="users-list grid grid-cols-4 gap-8 mb-12">
           <li
             class="user-card bg-white shadow-md relative group shadow-primary/5 rounded-2xl border border-primary/10 text-center py-6 px-8"
-            v-for="user in users"
-            :key="user._id"
+            v-for="(user, index) in users"
+            :key="index"
           >
             <button
               class="w-7 h-7 cursor-pointer flex items-center justify-center hover:text-red absolute transition-all duration-150 opacity-0 group-hover:opacity-100 -top-4 right-1 group-hover:top-1 group-hover:right-1"
+              @click="handleDeleteUser(user._id!)"
             >
               <IconsClose class="size-6" />
             </button>
@@ -110,6 +111,10 @@ const newUser = ref<IUser>({
 
 const handleCreateUser = async () => {
   await createUser(newUser.value);
+};
+
+const handleDeleteUser = async (id: string) => {
+  await deleteUser(id);
 };
 
 const addBalance = async (id: string) => {
