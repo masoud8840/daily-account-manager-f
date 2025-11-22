@@ -52,61 +52,48 @@
         ثبت واریزی جدید
       </button>
     </form>
-    <template v-if="withdrawals?.length">
-      <h2 class="text-3xl font-bold text-primary/50 mb-3">تاریخچه واریز</h2>
-      <ul class="assets-list grid grid-cols-4 gap-8">
-        <li
-          class="assets-card relative bg-white shadow-md shadow-primary/5 rounded-2xl border border-primary/10 text-center py-6"
-          v-for="withdrawal in withdrawals"
-          :key="withdrawal._id"
-        >
-          <h4 class="font-semibold text-lg text-primary leading-loose">
-            {{ formatDate(withdrawal.createdAt!) }}
-          </h4>
-          <p class="text-base text-primary/50 font-medium leading-loose">
-            <span class="text-sm align-middle">تومان</span>
-            {{ withdrawal.amount?.toLocaleString("fa-IR") }}
-          </p>
-          <p class="text-lg font-medium leading-loose" dir="ltr">
-            {{ withdrawal.to }}
-          </p>
-          <p class="text-base font-medium text-primary/50 leading-relaxed">
-            {{ withdrawal.from?.fullname }}
-          </p>
-        </li>
-      </ul>
+    <template v-if="!isContentLoading">
+      <template v-if="withdrawals?.length">
+        <h2 class="text-3xl font-bold text-primary/50 mb-3">تاریخچه واریز</h2>
+        <ul class="assets-list grid grid-cols-4 gap-8">
+          <li
+            class="assets-card relative bg-white shadow-md shadow-primary/5 rounded-2xl border border-primary/10 text-center py-6"
+            v-for="withdrawal in withdrawals"
+            :key="withdrawal._id"
+          >
+            <h4 class="font-semibold text-lg text-primary leading-loose">
+              {{ formatDate(withdrawal.createdAt!) }}
+            </h4>
+            <p class="text-base text-primary/50 font-medium leading-loose">
+              <span class="text-sm align-middle">تومان</span>
+              {{ withdrawal.amount?.toLocaleString("fa-IR") }}
+            </p>
+            <p class="text-lg font-medium leading-loose" dir="ltr">
+              {{ withdrawal.to }}
+            </p>
+            <p class="text-base font-medium text-primary/50 leading-relaxed">
+              {{ withdrawal.from?.fullname }}
+            </p>
+          </li>
+        </ul>
+      </template>
+      <img
+        v-else
+        src="/images/404.svg"
+        alt="404"
+        class="max-w-1/3 mx-auto mix-blend-multiply"
+      />
     </template>
-    <img
-      v-else
-      src="/images/404.svg"
-      alt="404"
-      class="max-w-1/3 mx-auto mix-blend-multiply"
-    />
+    <!-- TODO: loading component -->
+    <h3 v-else>is loading...</h3>
   </main>
 </template>
 <script lang="ts" setup>
 import { IconsPiggyBank } from "#components";
-import type { IRequest, IUser, IWithdrawal } from "~/types/types";
+import type { IWithdrawal } from "~/types/types";
 useHead({ title: "داشبورد مدیریتی - موجودی" });
 
-const { $baseUrl } = useNuxtApp();
-
-const users = ref<IUser[]>();
-const withdrawals = ref<IWithdrawal[]>();
-const fetchAssets = async () => {
-  try {
-    const response = await $fetch<
-      IRequest<{ users: IUser[]; withdrawals: IWithdrawal[] }>
-    >(`${$baseUrl}/withdrawals`);
-
-    users.value = response.data.users;
-    withdrawals.value = response.data.withdrawals;
-  } catch (error) {
-    // @ts-ignore
-    console.log(error.data.name, error.data.statusText);
-  }
-};
-
+const isContentLoading = ref(false);
 const newWithdrawal = ref<IWithdrawal>({
   amount: null,
   from: null,
@@ -114,23 +101,12 @@ const newWithdrawal = ref<IWithdrawal>({
   createdAt: null,
 });
 const handleCreateWithdrawal = async () => {
-  try {
-    const response = await $fetch<IRequest<IWithdrawal>>(
-      `${$baseUrl}/withdrawals`,
-      {
-        method: "POST",
-        body: newWithdrawal.value,
-      }
-    );
-
-    withdrawals.value?.push(response.data);
-  } catch (error) {
-    // @ts-ignore
-    console.log(error.data.name, error.data.statusText);
-  }
+  await createWithdrawal(newWithdrawal.value);
 };
 
 onMounted(async () => {
+  isContentLoading.value = true;
   await fetchAssets();
+  isContentLoading.value = false;
 });
 </script>
