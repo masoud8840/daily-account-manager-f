@@ -53,7 +53,7 @@ const cards = shallowRef([
     title: "هزینه امروز",
     icon: IconsCreditCards,
     value: 40000,
-    toPage: "/details",
+    toPage: "/invoices",
   },
 ]);
 </script>

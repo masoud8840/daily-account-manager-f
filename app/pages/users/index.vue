@@ -111,6 +111,11 @@ const newUser = ref<IUser>({
 
 const handleCreateUser = async () => {
   await createUser(newUser.value);
+  newUser.value = {
+    fullname: null,
+    dailyShare: null,
+    balance: null,
+  };
 };
 
 const handleDeleteUser = async (id: string) => {

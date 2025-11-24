@@ -25,3 +25,9 @@ export interface IWithdrawal {
   from: IUser | null;
   createdAt: string | null;
 }
+
+export interface IInvoice {
+  amount: number | null;
+  createdAt: string | null;
+  shares: null | string[];
+}
