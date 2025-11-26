@@ -93,8 +93,8 @@
       secondaryColor="#ddd"
     >
       <rect x="87" y="0" rx="0" ry="0" width="13" height="3" />
-      <rect x="51" y="4.5" rx="1" ry="1" width="23.25" height="12" />
-      <rect x="76.5" y="4.5" rx="1" ry="1" width="23.5" height="12" />
+      <rect x="51" y="4.5" rx="1" ry="1" width="23.25" height="10" />
+      <rect x="76.5" y="4.5" rx="1" ry="1" width="23.5" height="10" />
     </content-loader>
   </main>
 </template>
