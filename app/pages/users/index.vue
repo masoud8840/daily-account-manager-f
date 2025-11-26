@@ -97,11 +97,22 @@
         class="max-w-1/3 mx-auto mix-blend-multiply"
       />
     </template>
-    <!-- TODO: loading component -->
-    <h3 v-else>is loading...</h3>
+
+    <content-loader
+      v-else
+      viewBox="0 0 100 13"
+      :speed="2"
+      primaryColor="#e9e9e9"
+      secondaryColor="#ddd"
+    >
+      <rect x="93" y="0" rx="0" ry="0" width="7" height="3" />
+      <rect x="51" y="4.5" rx="1" ry="1" width="23.25" height="8" />
+      <rect x="76.5" y="4.5" rx="1" ry="1" width="23.5" height="8" />
+    </content-loader>
   </main>
 </template>
 <script lang="ts" setup>
+import { ContentLoader } from "vue-content-loader";
 import type { IUser } from "~/types/types";
 
 useHead({ title: "داشبورد مدیریتی - اعضاء" });
