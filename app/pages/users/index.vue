@@ -70,9 +70,13 @@
               >
                 <IconsPlus class="size-6" />
               </button>
-              <p class="text-2xl font-medium leading-snug">
-                {{ user.balance?.toLocaleString("fa-IR") }}
-              </p>
+
+              <input
+                type="text"
+                class="border border-primary/20 rounded-sm py-1 outline-none text-center text-xl font-medium"
+                v-model.number.lazy="user.balance"
+                @change="handleChangeUser(user._id!)"
+              />
               <button
                 class="w-7 h-7 flex cursor-pointer hover:text-red items-center justify-center text-primary/50"
                 @click="subtractBalance(user._id!)"
@@ -80,7 +84,7 @@
                 <IconsMinus class="size-6" />
               </button>
             </section>
-            <h4 class="font-semibold text-lg text-primary leading-relaxed">
+            <h4 class="font-semibold text-lg mt-2 text-primary leading-relaxed">
               {{ user.fullname }}
             </h4>
           </li>
@@ -123,10 +127,25 @@ const handleDeleteUser = async (id: string) => {
 };
 
 const addBalance = async (id: string) => {
-  await addUserBalance(id);
+  const targetUser = users.value?.find((u) => u._id === id);
+
+  if (targetUser && targetUser.balance) {
+    const newBalance = (targetUser.balance += 5000);
+    targetUser.balance = newBalance;
+
+    await editUser(targetUser);
+  }
 };
 const subtractBalance = async (id: string) => {
-  await subtractUserBalance(id);
+  // await subtractUserBalance(id);
+  const targetUser = users.value?.find((u) => u._id === id);
+
+  if (targetUser && targetUser.balance) {
+    const newBalance = (targetUser.balance -= 5000);
+    targetUser.balance = newBalance;
+
+    await editUser(targetUser);
+  }
 };
 
 onMounted(async () => {
@@ -134,4 +153,11 @@ onMounted(async () => {
   await fetchUsers();
   isContentLoading.value = false;
 });
+const handleChangeUser = async (id: string) => {
+  const targetUser = users.value?.find((u) => u._id === id);
+
+  if (targetUser) {
+    await editUser(targetUser);
+  }
+};
 </script>

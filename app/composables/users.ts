@@ -41,38 +41,22 @@ export const deleteUser = async (id: string) => {
   }
 };
 
-export const addUserBalance = async (id: string) => {
-  const { $baseUrl } = useNuxtApp();
+export const editUser = async (user: IUser) => {
   try {
-    const target = users.value?.find((u) => u._id === id);
-    if (!target) return;
+    const { $baseUrl } = useNuxtApp();
+
     const response = await $fetch<IRequest<IUser>>(`${$baseUrl}/users`, {
       method: "PUT",
-      body: { id, balance: target.balance! + 5000 },
+      body: { ...user },
     });
 
-    target.balance = response.data.balance;
-    target.dailyShare = response.data.dailyShare;
-    target.fullname = response.data.fullname;
-  } catch (error) {
-    // @ts-ignore
-    console.log(error.data.name, error.data.statusText);
-  }
-};
-
-export const subtractUserBalance = async (id: string) => {
-  const { $baseUrl } = useNuxtApp();
-  try {
-    const target = users.value?.find((u) => u._id === id);
-    if (!target) return;
-    const response = await $fetch<IRequest<IUser>>(`${$baseUrl}/users`, {
-      method: "PUT",
-      body: { id, balance: target.balance! - 5000 },
-    });
-
-    target.balance = response.data.balance;
-    target.dailyShare = response.data.dailyShare;
-    target.fullname = response.data.fullname;
+    const targetUser = users.value?.find((u) => u._id === response.data._id);
+    if (targetUser) {
+      const { balance, dailyShare, fullname } = response.data;
+      targetUser.balance = balance;
+      targetUser.dailyShare = dailyShare;
+      targetUser.fullname = fullname;
+    }
   } catch (error) {
     // @ts-ignore
     console.log(error.data.name, error.data.statusText);
